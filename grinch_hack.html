@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ШКОЛА.EXE — взломано</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#050b06; color:#3dff5f; font-family:'Courier New', monospace;
+    min-height:100vh; overflow-x:hidden; padding:20px;
+  }
+  #snow { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:5; }
+  .wrap { max-width:700px; margin:0 auto; position:relative; z-index:2; }
+  .scanlines {
+    position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:4;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 2px, transparent 2px 4px);
+  }
+  h1.glitch {
+    text-align:center; font-size:clamp(20px,6vw,42px); margin:20px 0 10px; color:#c8ffcc;
+    text-shadow:2px 0 #ff2b2b, -2px 0 #00e5ff; animation:flicker 3s infinite;
+  }
+  @keyframes flicker { 0%,100%{opacity:1} 92%{opacity:1} 93%{opacity:.4} 94%{opacity:1} 97%{opacity:.6} 98%{opacity:1} }
+  .term {
+    background:rgba(3,20,8,.92); border:2px solid #1f7a35; border-radius:10px;
+    padding:18px; min-height:220px; font-size:clamp(13px,3.4vw,17px); line-height:1.55;
+    box-shadow:0 0 25px rgba(61,255,95,.12) inset;
+  }
+  .bar { margin-top:8px; }
+  .bar .label { font-size:.85em; color:#8fe89a; }
+  .track { height:12px; background:#0d2a12; border:1px solid #1f7a35; border-radius:6px; margin-top:4px; overflow:hidden; }
+  .fill { height:100%; width:0%; background:linear-gradient(90deg,#1f7a35,#3dff5f); transition:width .4s; }
+  .cursor::after { content:'▋'; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50%{opacity:0} }
+  .btnrow { text-align:center; margin-top:24px; }
+  .btn {
+    display:none; background:#0d2a12; color:#3dff5f; border:2px solid #3dff5f;
+    font-family:inherit; font-size:clamp(15px,4vw,20px); padding:14px 28px; border-radius:10px;
+    cursor:pointer; letter-spacing:1px; box-shadow:0 0 18px rgba(61,255,95,.25);
+  }
+  .btn:hover { background:#3dff5f; color:#04140a; }
+  .result {
+    display:none; margin-top:22px; background:rgba(3,20,8,.95); border:2px dashed #3dff5f;
+    border-radius:10px; padding:20px; font-size:clamp(14px,3.6vw,18px); line-height:1.6; color:#c8ffcc;
+  }
+  .result b { color:#3dff5f; }
+  .agentform { margin-top:16px; display:none; }
+  .agentform input {
+    width:100%; background:#04140a; color:#c8ffcc; border:1px solid #1f7a35; border-radius:6px;
+    padding:10px; margin:6px 0; font-family:inherit; font-size:1em;
+  }
+  .agentform .mini { font-size:.8em; color:#8fe89a; }
+  .secret { display:none; margin-top:10px; color:#ffd93d; }
+  .foot { text-align:center; color:#2e7d3a; font-size:.75em; margin-top:18px; }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="scanlines"></div>
+<div class="wrap">
+  <h1 class="glitch">ШКОЛА.EXE — ВЗЛОМАНА</h1>
+  <div class="term" id="term"></div>
+  <div class="btnrow"><button class="btn" id="btn">⚡ ПРИНЯТЬ ПЛАН ГРИНЧА ⚡</button></div>
+  <div class="result" id="result"></div>
+  <div class="foot">нетCookies • нетрекинга • только ворчание</div>
+</div>
+<script>
+const term = document.getElementById('term');
+const btn = document.getElementById('btn');
+const result = document.getElementById('result');
+
+const lines = [
+  '> инициализация гринч_взлом.exe ...',
+  '> подключение к сети школы ... OK',
+  '> поиск источника скуки ... НАЙДЕН (70% аудитории)',
+  '',
+  '> кража колокольчика .......... ГОТОВО',
+  '> кража указателя на столовую . ГОТОВО',
+  '> настройка ворчания .......... 87% (максимум недостижим, я слишком счастлив внутри)',
+  '> скачивание мемы ............. 200/200',
+  '',
+  '> ВНИМАНИЕ: обнаружен вирус «ВЕСЕЛЬЕ-2026»',
+  '> попытка удалить .............. ОШИБКА: слишком смешно, не удаляется',
+  '',
+  '> статус: система заражена хорошим настроением',
+  '> антидот не существует. vaccination: только явка',
+  '> дата активации: СЕКРЕТНО (но совсем скоро)'
+];
+
+let i = 0;
+function typeLines(){
+  if(i >= lines.length){
+    term.lastChild.classList.remove('cursor');
+    btn.style.display = 'inline-block';
+    return;
+  }
+  const d = document.createElement('div');
+  d.className = 'cursor';
+  term.appendChild(d);
+  const text = lines[i];
+  let j = 0;
+  const t = setInterval(()=>{
+    d.textContent = text.slice(0, ++j);
+    if(j >= text.length){ clearInterval(t); i++; setTimeout(typeLines, text ? 180 : 60); }
+  }, 18);
+}
+setTimeout(typeLines, 500);
+
+btn.addEventListener('click', ()=>{
+  btn.style.display='none';
+  confetti();
+  result.style.display='block';
+  result.innerHTML = `
+    <b>✔ ПЛАН ГРИНЧА ПРИНЯТ.</b><br><br>
+    Ты только что подписался на самое весёлое событие года.<br>
+    Что это за событие — узнаешь в школе. Когда — узнаешь раньше всех.<br><br>
+    <i>«Меня не звали ни на одну ёлку. В этом году приду сам. Так или иначе — встретимся.»</i><br>
+    <b>— Г.</b>
+    <div class="agentform" id="af">
+      <div class="mini">Хочешь работать на тёмную сторону? (данные не отправляются никуда — это между нами)</div>
+      <input type="text" id="aname" placeholder="Позывной (имя)">
+      <input type="text" id="aclass" placeholder="Класс">
+      <input type="text" id="askill" placeholder="Что умеешь (ворчать не считается)">
+      <button class="btn" id="abtn" style="display:inline-block">ОТПРАВИТЬ ЗАЯВКУ</button>
+      <div class="secret" id="smsg">ЗАЯВКА ПРИНЯТА. Жди сигнала. Ты знаешь, кто ты.</div>
+    </div>`;
+  result.querySelector('#abtn').addEventListener('click', ()=>{
+    const n = result.querySelector('#aname').value || 'Агент';
+    const s = result.querySelector('#smsg');
+    s.style.display='block';
+    s.textContent = 'ЗАЯВКА ПРИНЯТА, ' + n.toUpperCase() + '. Жди сигнала. Ты знаешь, кто ты. — Г.';
+    confetti();
+  });
+  confetti();
+});
+
+function confetti(){
+  for(let k=0;k<80;k++){
+    const c = document.createElement('div');
+    c.textContent = ['🎁','💚','⭐','🎅','❄️'][Math.floor(Math.random()*5)];
+    c.style.cssText = `position:fixed;z-index:9;left:${Math.random()*100}vw;top:-30px;font-size:${14+Math.random()*18}px;pointer-events:none;`;
+    document.body.appendChild(c);
+    const dur = 1800+Math.random()*2200;
+    c.animate([{transform:`translateY(0) rotate(0deg)`,opacity:1},{transform:`translateY(105vh) rotate(${Math.random()*720-360}deg)`,opacity:.9}], {duration:dur, easing:'ease-in'}).onfinish = ()=>c.remove();
+  }
+}
+
+// снег
+const cv = document.getElementById('snow'), ctx = cv.getContext('2d');
+let W, H, flakes=[];
+function rs(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
+rs(); addEventListener('resize', rs);
+for(let i=0;i<70;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,s:.4+Math.random()*1.2,d:Math.random()*2});
+(function loop(){
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='rgba(220,255,225,.65)';
+  for(const f of flakes){
+    f.y+=f.s; f.x+=Math.sin(f.d)*.4;
+    if(f.y>H){f.y=-5;f.x=Math.random()*W;}
+    ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,7); ctx.fill();
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
